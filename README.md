@@ -38,13 +38,14 @@
 2. [LTE / 5G — 실시간 셀 정보 · 플로팅 창](#2-lte--5g--실시간-셀-정보--플로팅-창)
 3. [WIFI / LAN — Wi-Fi · 유선랜 · 핑](#3-wifi--lan--wi-fi--유선랜--핑)
 4. [주소검색 — NGIS · 지도 바로열기 · 구글 시트](#4-주소검색--ngis--지도-바로열기--구글-시트)
-5. [나침반 / 최적화 — 기준선 · 사진 높이 측정](#5-나침반--최적화--기준선--사진-높이-측정)
-6. [불만콜 — 점검요청 양식 · 워터마크 사진 · OCR](#6-불만콜--점검요청-양식--워터마크-사진--ocr)
-7. [설치와 첫 실행](#설치와-첫-실행)
-8. [권한 안내](#권한-안내)
-9. [기기·통신사별로 다른 부분](#기기통신사별로-다른-부분)
-10. [개인정보](#개인정보)
-11. [개발자용](#개발자용)
+5. [구글 시트 연동 방법 — 읽기 전용 · Apps Script 웹 앱](#5-구글-시트-연동-방법--읽기-전용--apps-script-웹-앱)
+6. [나침반 / 최적화 — 기준선 · 사진 높이 측정](#6-나침반--최적화--기준선--사진-높이-측정)
+7. [불만콜 — 점검요청 양식 · 워터마크 사진 · OCR](#7-불만콜--점검요청-양식--워터마크-사진--ocr)
+8. [설치와 첫 실행](#설치와-첫-실행)
+9. [권한 안내](#권한-안내)
+10. [기기·통신사별로 다른 부분](#기기통신사별로-다른-부분)
+11. [개인정보](#개인정보)
+12. [개발자용](#개발자용)
 
 ---
 
@@ -81,9 +82,431 @@
 - **② 구글 시트 연결** — 시트 링크를 넣으면 `구글 시트 연결됨 (편집 가능)`이 됩니다. `새로고침`·`시트 변경`, 탭마다 `전체 48`·`1번 시트 24`처럼 토글해 여러 탭을 함께 검색합니다.
 - **③ 검색과 행 편집** — 두 글자부터 `검색`, 결과는 50건씩 `더 보기`(검색 전 미리보기는 20건). `+ 추가`와 카드의 `수정`은 시트에 바로 씁니다. 전화번호는 노란 굵은 글씨이고 누르면 전화 앱에 번호가 뜹니다.
 
-> 편집(추가·수정)까지 쓰려면 구글 시트에 Apps Script(`Code.gs`)를 배포해 `/exec` 주소를 넣어야 합니다. 시트 링크(공유 주소)만 넣으면 읽기 전용입니다.
+> 편집(추가·수정)까지 쓰려면 구글 시트에 Apps Script(`Code.gs`)를 배포해 `/exec` 주소를 넣어야 합니다. 시트 링크(공유 주소)만 넣으면 읽기 전용입니다. 순서와 코드는 아래 [구글 시트 연동 방법](#5-구글-시트-연동-방법--읽기-전용--apps-script-웹-앱)에 정리해 두었습니다.
 
-## 5. 나침반 / 최적화 — 기준선 · 사진 높이 측정
+## 5. 구글 시트 연동 방법 — 읽기 전용 · Apps Script 웹 앱
+
+`주소검색` 탭은 구글 시트에 정리한 주소 목록을 읽어 검색합니다. **검색만 할 때는 시트 공유 링크 하나로 충분**하고, 앱의 `+ 추가`·`수정`으로 **시트에 바로 쓰기까지 하려면 Apps Script 웹 앱**을 한 번 배포해 그 주소를 넣습니다.
+
+### 방법 1. 검색만 쓰기 (읽기 전용)
+
+1. 구글 시트 오른쪽 위 `공유`를 눌러 **`링크가 있는 모든 사용자`(뷰어)** 로 바꾸고 링크를 복사합니다.
+2. Field Tool `주소검색` 탭의 `시트변경`에 복사한 주소를 붙여넣고 `연결`을 누릅니다. 상태 카드에 `구글 시트 연결됨 (읽기 전용)`으로 표시됩니다.
+
+- **1행이 항목 이름표**로 쓰입니다. `이름 | 주소 | 비밀번호 | 특이사항`처럼 칸 수는 몇 칸이든 되고, 1행에 적은 글자가 그대로 카드와 `+ 추가`·`수정` 창의 이름표로 나옵니다. 1행이 비어 있으면 앞 네 칸이 기본 이름표(`이름·주소·비밀번호·특이사항`)로 채워집니다.
+- **시트(탭) 이름에는 제한이 없습니다.** `주소`·`비밀번호` 같은 이름이어야 한다는 규칙이 없고, 탭이 몇 개든 모든 탭을 한꺼번에 검색합니다. 탭마다 칸 수와 머리글 글자가 달라도 됩니다.
+- 시트 링크만 넣으면 **읽기 전용**이라 `+ 추가`·`수정` 버튼이 나오지 않습니다. 앱에서 고쳐 시트에 저장까지 하려면 아래 방법 2를 쓰세요.
+
+### 방법 2. 앱에서 `+ 추가` · `수정`까지 쓰기 (편집 가능)
+
+1. 자료가 들어 있는 구글 시트를 열고, 상단 메뉴 **`확장 프로그램` → `Apps Script`** 를 엽니다.
+2. 편집기에 있는 기존 내용을 모두 지우고, 아래 접이식 코드를 펼쳐 복사한 뒤 그대로 붙여넣고 저장(`Ctrl+S`)합니다.
+3. 오른쪽 위 **`배포` → `새 배포`** 를 누르고, 유형 선택(톱니)에서 **`웹 앱`** 을 고릅니다. 설명은 `Field Tool`, **다음 사용자로 실행: `나`**, **액세스 권한: `모든 사용자`** 로 두고 `배포`를 누릅니다. 처음 한 번은 `액세스 승인` → 계정 선택 → `고급` → `안전하지 않은 페이지로 이동` → `허용`을 거칩니다.
+4. 생성된 **웹 앱 주소**(`https://script.google.com/macros/s/.../exec`)를 복사해 Field Tool `주소검색` 탭의 `시트변경`에 붙여넣고 `연결`을 누릅니다. 상태 카드가 `구글 시트 연결됨 (편집 가능)`으로 바뀝니다.
+
+> - 코드의 `var PIN = '';`에 값을 넣으면 앱의 `시트변경` 창에 같은 PIN을 입력해야 저장됩니다. 비워 두면 주소를 아는 사람은 누구나 추가·수정할 수 있습니다. 목록 읽기는 PIN 없이 열립니다.
+> - 코드나 PIN을 바꾼 뒤에는 `배포` → `배포 관리` → 수정(연필) → `버전: 새 버전`으로 **다시 배포**해야 반영됩니다.
+> - `모든 사용자` 액세스는 `/exec` 주소를 아는 사람이면 목록을 볼 수 있으니, 시트 원본의 공유 범위와 함께 관리하세요.
+
+<details>
+<summary>Apps Script 코드 (Code.gs) 펼쳐서 복사하기</summary>
+
+```javascript
+/**
+ * Field Tool — 구글 시트 읽기 · 추가 · 수정 웹앱 (삭제 없음)
+ * ============================================================
+ *
+ * 【설치 순서】
+ *  1. 자료가 들어 있는 구글 시트를 연다.
+ *  2. 메뉴 확장 프로그램 〉 Apps Script 를 연다.
+ *  3. 편집기의 내용을 모두 지우고 이 파일 내용을 그대로 붙여넣는다.
+ *  4. 저장(Ctrl+S) 한다.
+ *  5. 오른쪽 위 배포 〉 새 배포 〉 유형 선택(톱니) 〉 웹 앱
+ *       - 설명: Field Tool
+ *       - 다음 사용자로 실행: 나
+ *       - 액세스 권한: 모든 사용자
+ *     〉 배포 를 누르고 권한을 허용한다.
+ *  6. 나오는 웹 앱 URL(https://script.google.com/macros/s/…/exec)을 복사한다.
+ *  7. Field Tool 앱 〉 검색 탭 〉 시트변경 에 붙여넣고 연결한다.
+ *
+ * 【시트 모양】
+ *  - 1행 머리글: `이름 | 주소 | 비밀번호 | 특이사항` 처럼 **몇 칸이든** 된다. v3.7.
+ *    탭마다 칸 수가 달라도 되고(4칸·5칸·6칸…), 앱이 그 칸 수 그대로 카드·`+ 추가`·`수정` 창을 그린다.
+ *  - 머리글 글자는 **탭마다 따로** 앱으로 보내(`tabHeaders`), 앱 카드·`+ 추가`·`수정` 창의
+ *    이름표가 시트에 적힌 대로 나온다(예: `이름 / 주소 / 전화번호 / 비고 / 담당 / 연락처`).
+ *  - 오른쪽 끝의 빈 머리글 칸은 보내지 않는다(실수로 생긴 빈 열이 카드에 끼지 않게).
+ *  - 1행이 통째로 비어 있거나 이름을 몇 개만 적었으면, 1~4번째 칸에 자료가 있는 만큼
+ *    `이름·주소·비밀번호·특이사항` 기본 이름으로 채워 보여 준다(5칸째부터는 적힌 이름만).
+ *  - 시트(탭)는 몇 개든 된다. 앱은 모든 탭을 한꺼번에 받아 검색한다.
+ *
+ * 【PIN】
+ *  - 아래 PIN 을 비워 두면 누구나(주소를 아는 사람) 추가·수정할 수 있다.
+ *  - '1234' 처럼 정해 두면 앱의 시트변경 창에 같은 PIN 을 넣어야 저장된다.
+ *  - PIN 을 바꾸면 배포 〉 배포 관리 〉 수정 〉 새 버전으로 다시 배포해야 반영된다.
+ *  - 읽기(GET)는 PIN 없이 열린다. 주소를 아는 사람은 목록을 볼 수 있으니 시트 공유 범위를 잘 관리한다.
+ */
+
+/** 저장할 때 확인할 PIN. 비우면 확인하지 않는다. */
+var PIN = '';
+
+/** 1행 머리글이 없을 때 쓰는 기본 이름표. */
+var HEADERS = ['이름', '주소', '비밀번호', '특이사항'];
+
+/** 한 번에 돌려줄 최대 줄 수(너무 많으면 앱이 느려진다). */
+var MAX_ROWS = 8000;
+
+/** 읽고 쓰는 최대 칸 수 — 오른쪽에 실수로 만든 빈 열까지 따라가지 않게 한다. */
+var MAX_COLUMNS = 30;
+
+/**
+ * 읽기 — 모든 탭의 모든 줄을 `{ ok, tabs, tabHeaders, rows }`로 돌려준다.
+ * 앱은 이 주소를 GET으로 부른다.
+ */
+function doGet(e) {
+  try {
+    return respond(readAll());
+  } catch (err) {
+    return respond({ ok: false, error: '시트를 읽지 못했습니다: ' + errorText(err) });
+  }
+}
+
+/**
+ * 쓰기 — `action=add` 또는 `action=update`.
+ * 저장한 뒤 최신 전체 목록을 `{ ok, tabs, tabHeaders, rows }`로 돌려준다.
+ * 앱은 POST 뒤에 오는 302 주소를 GET으로 한 번 더 불러 이 JSON을 받는다.
+ */
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  var locked = false;
+  try {
+    locked = lock.tryLock(15000);
+    if (!locked) {
+      return respond({ ok: false, error: '다른 사람이 저장 중입니다. 잠시 뒤 다시 시도해 주세요.' });
+    }
+    var params = readParams(e);
+
+    if (PIN && String(params.pin || '') !== PIN) {
+      return respond({ ok: false, error: 'PIN이 맞지 않습니다.' });
+    }
+
+    var action = String(params.action || '').toLowerCase();
+    if (action === 'add') {
+      addRow(params);
+    } else if (action === 'update') {
+      updateRow(params);
+    } else {
+      return respond({ ok: false, error: '알 수 없는 요청입니다: action=' + action });
+    }
+
+    return respond(readAll());
+  } catch (err) {
+    return respond({ ok: false, error: '시트에 저장하지 못했습니다: ' + errorText(err) });
+  } finally {
+    if (locked) lock.releaseLock();
+  }
+}
+
+// ------------------------------------------------------------------ 읽기
+
+/** 모든 탭을 읽어 `{ ok: true, version: 3, tabs, tabHeaders, rows }`로. */
+function readAll() {
+  var book = SpreadsheetApp.getActiveSpreadsheet();
+  var sheets = book.getSheets();
+  var tabs = [];
+  var tabHeaders = {};
+  var rows = [];
+
+  for (var i = 0; i < sheets.length; i++) {
+    var sheet = sheets[i];
+    var tabName = sheet.getName();
+    tabs.push(tabName);
+
+    var lastRow = sheet.getLastRow();
+    // 머리글 줄은 자료가 없어도(빈 시트·머리글만 있는 시트) 읽어 탭 이름표로 보낸다.
+    var headerRow = lastRow >= 1 ? readHeaderRow(sheet) : [];
+    // 1행에 이름 몇 개만 적힌 4칸 시트도 네 칸을 다 보여 준다(자료가 있는 칸 수까지만).
+    var labels = headerLabels(headerRow, Math.min(sheet.getLastColumn(), HEADERS.length));
+    tabHeaders[tabName] = labels;
+    var width = headerWidth(sheet);
+
+    if (lastRow < 2) continue; // 머리글만 있거나 빈 시트
+
+    var cols = headerColumns(headerRow);
+    var values = sheet.getRange(1, 1, lastRow, width).getDisplayValues();
+
+    for (var r = 1; r < values.length; r++) {
+      var line = values[r];
+      // 1행 머리글과 같은 수의 칸을 그대로 담는다(4칸이든 6칸이든).
+      var cells = [];
+      var empty = true;
+      for (var c = 0; c < labels.length; c++) {
+        var text = cell(line, c);
+        cells.push(text);
+        if (text) empty = false;
+      }
+      if (empty) continue; // 통째로 빈 줄
+      rows.push({
+        tab: tabName,
+        row: r + 1,
+        // 옛 앱(v3.6 이하)을 위한 네 칸 — 지금도 같은 자리를 채워 둔다.
+        name: cell(line, cols.name),
+        address: cell(line, cols.address),
+        password: cell(line, cols.password),
+        note: cell(line, cols.note),
+        // v3.7 — 1행 머리글 순서 그대로의 모든 칸.
+        values: cells
+      });
+      if (rows.length >= MAX_ROWS) break;
+    }
+    if (rows.length >= MAX_ROWS) break;
+  }
+
+  return {
+    ok: true,
+    version: 3,
+    tabs: tabs,
+    tabHeaders: tabHeaders,
+    rows: rows,
+    pinRequired: !!PIN
+  };
+}
+
+/** 이 시트에서 읽을 칸 수 — 1행 머리글이 있으면 그 끝까지, 최소 네 칸, 최대 MAX_COLUMNS. */
+function headerWidth(sheet) {
+  return Math.min(Math.max(sheet.getLastColumn(), HEADERS.length, 1), MAX_COLUMNS);
+}
+
+/** 1행을 넓게 읽는다(머리글 글자 확인용). */
+function readHeaderRow(sheet) {
+  return sheet.getRange(1, 1, 1, headerWidth(sheet)).getDisplayValues()[0];
+}
+
+/**
+ * 앱에 보낼 **탭별 1행 머리글 이름** — 적힌 그대로, **칸 수 그대로**(v3.7).
+ *
+ * 오른쪽 끝의 빈 칸은 덜어 낸다(실수로 만든 빈 열). 중간의 빈 칸은 자리를 지키도록
+ * 앞 네 칸은 `이름·주소·비밀번호·특이사항`, 그 뒤는 `열 5`처럼 채운다.
+ * 1행이 통째로 비어 있으면 기본 네 칸을 돌려준다.
+ *
+ * @param floorCount 1행에 이름을 몇 개만 적어 두었을 때(예: `이름`만) 최소 이만큼은 칸을 보여 준다.
+ *   호출하는 쪽이 `min(자료가 있는 마지막 열, 4)`를 넘긴다 — 1~4번째 칸에 자료가 있는데
+ *   이름을 덜 적었다면 기본 이름으로 채워 네 칸을 다 보여 주고, 5칸째부터는 적힌 이름만 따른다.
+ */
+function headerLabels(headerRow, floorCount) {
+  var labels = [];
+  for (var i = 0; i < headerRow.length && i < MAX_COLUMNS; i++) {
+    labels.push(String(headerRow[i] || '').trim());
+  }
+  while (labels.length && !labels[labels.length - 1]) labels.pop();
+  if (!labels.length) return HEADERS.slice();
+  var minimum = Math.min(floorCount || 0, HEADERS.length);
+  while (labels.length < minimum) labels.push(HEADERS[labels.length]);
+  for (var j = 0; j < labels.length; j++) {
+    if (!labels[j]) labels[j] = j < HEADERS.length ? HEADERS[j] : ('열 ' + (j + 1));
+  }
+  return labels;
+}
+
+/**
+ * 1행에서 `이름/주소/비밀번호/특이사항` 칸 위치를 찾는다(옛 앱·CSV 호환용).
+ *
+ * 하나도 없으면 1~4번째 칸을 그대로 쓴다(머리글 없는 시트).
+ * 일부만 있으면 없는 칸은 남은 자리 중 앞에서부터 채운다.
+ */
+function headerColumns(headerRow) {
+  var keys = ['name', 'address', 'password', 'note'];
+  var found = {};
+  var hits = 0;
+
+  for (var i = 0; i < headerRow.length && i < 50; i++) {
+    var label = String(headerRow[i] || '').replace(/\s/g, '');
+    for (var k = 0; k < HEADERS.length; k++) {
+      if (label === HEADERS[k].replace(/\s/g, '') && found[keys[k]] === undefined) {
+        found[keys[k]] = i;
+        hits++;
+      }
+    }
+  }
+
+  if (hits === 0) return { name: 0, address: 1, password: 2, note: 3 };
+
+  var used = {};
+  for (var key in found) used[found[key]] = true;
+  for (var k2 = 0; k2 < keys.length; k2++) {
+    if (found[keys[k2]] === undefined) {
+      for (var slot = 0; slot < HEADERS.length + 4; slot++) {
+        if (!used[slot]) {
+          found[keys[k2]] = slot;
+          used[slot] = true;
+          break;
+        }
+      }
+    }
+  }
+  return found;
+}
+
+function cell(row, index) {
+  if (index === undefined || index === null || index < 0 || index >= row.length) return '';
+  var value = row[index];
+  if (value === null || value === undefined) return '';
+  return String(value).trim();
+}
+
+/** 칸 값 하나를 글자로 — null·undefined는 빈 문자열, 앞뒤 공백은 지운다. */
+function textOf(value) {
+  if (value === null || value === undefined) return '';
+  return String(value).trim();
+}
+
+// ------------------------------------------------------------------ 쓰기
+
+/** 새 줄을 맨 아래에 더한다. */
+function addRow(params) {
+  var book = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = pickSheet(book, params.tab);
+  ensureHeader(sheet);
+  var row = Math.max(sheet.getLastRow(), 1) + 1;
+  writeRow(sheet, row, params);
+}
+
+/** 지정한 줄(row)의 칸을 고친다. */
+function updateRow(params) {
+  var book = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = pickSheet(book, params.tab);
+  var row = parseInt(params.row, 10);
+  var lastRow = sheet.getLastRow();
+  if (!row || row < 2 || row > lastRow) {
+    throw new Error('수정할 줄(' + params.row + ')이 없습니다. 새로고침한 뒤 다시 시도해 주세요.');
+  }
+  ensureHeader(sheet);
+  writeRow(sheet, row, params);
+}
+
+/** 탭 이름으로 시트를 찾는다. 이름이 비면 첫 번째 시트. */
+function pickSheet(book, tabName) {
+  var name = String(tabName || '').trim();
+  if (name) {
+    var found = book.getSheetByName(name);
+    if (found) return found;
+    throw new Error('시트 "' + name + '"를 찾을 수 없습니다.');
+  }
+  return book.getSheets()[0];
+}
+
+/** 빈 시트면 머리글을 1행에 써 두고, 칸 위치를 돌려준다. */
+function ensureHeader(sheet) {
+  if (sheet.getLastRow() === 0) {
+    sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
+    return { name: 0, address: 1, password: 2, note: 3 };
+  }
+  return headerColumns(readHeaderRow(sheet));
+}
+
+/**
+ * 한 줄을 쓴다(v3.7 — 칸 수가 몇 개든).
+ *
+ * 앱이 `values`(1행 머리글 순서 그대로의 모든 칸)를 보내면 **칸 수만큼 그대로** 쓰고,
+ * 옛 앱처럼 `name·address·password·note`만 보내면 머리글 이름으로 찾은 네 칸에 쓴다.
+ * 나머지 칸(메모·수식 등)은 그대로 둔다. 머리글 수보다 값이 많으면 그만큼 열을 늘려 쓴다.
+ */
+function writeRow(sheet, row, params) {
+  var headerRow = readHeaderRow(sheet);
+  var cols = headerColumns(headerRow);
+  var labels = headerLabels(headerRow, Math.min(sheet.getLastColumn(), HEADERS.length));
+  var incoming = parseValues(params);
+
+  var width = Math.max(sheet.getLastColumn(), HEADERS.length, labels.length, 1);
+  if (incoming) width = Math.max(width, incoming.length);
+  width = Math.min(width, MAX_COLUMNS);
+  if (width > sheet.getMaxColumns()) {
+    sheet.insertColumnsAfter(sheet.getMaxColumns(), width - sheet.getMaxColumns());
+  }
+
+  var next = [];
+  if (row <= sheet.getLastRow()) {
+    var current = sheet.getRange(row, 1, 1, width).getValues()[0];
+    for (var i = 0; i < width; i++) next.push(current[i] === null || current[i] === undefined ? '' : current[i]);
+  } else {
+    for (var j = 0; j < width; j++) next.push('');
+  }
+
+  if (incoming) {
+    for (var v = 0; v < incoming.length && v < width; v++) next[v] = textOf(incoming[v]);
+  } else {
+    next[cols.name] = textOf(params.name);
+    next[cols.address] = textOf(params.address);
+    next[cols.password] = textOf(params.password);
+    next[cols.note] = textOf(params.note);
+  }
+
+  sheet.getRange(row, 1, 1, width).setValues([next]);
+}
+
+/**
+ * 앱이 보낸 `values`(모든 칸)를 읽는다 — 폼 인코딩이면 JSON 문자열, JSON 본문이면 배열 그대로.
+ * 없으면 `null`(옛 앱 — 네 칸만 보냄).
+ */
+function parseValues(params) {
+  var raw = params.values;
+  if (raw === undefined || raw === null || raw === '') return null;
+  if (Object.prototype.toString.call(raw) === '[object Array]') return raw;
+  if (typeof raw === 'string') {
+    try {
+      var parsed = JSON.parse(raw);
+      if (Object.prototype.toString.call(parsed) === '[object Array]') return parsed;
+    } catch (ignore) {
+      // 배열이 아니면 옛 앱처럼 네 칸으로 쓴다.
+    }
+  }
+  return null;
+}
+
+// ------------------------------------------------------------------ 도우미
+
+/** 폼 인코딩(e.parameter)과 JSON 본문을 모두 받아 준다. */
+function readParams(e) {
+  var params = {};
+  var key;
+  if (e && e.parameter) {
+    for (key in e.parameter) {
+      if (Object.prototype.hasOwnProperty.call(e.parameter, key)) params[key] = e.parameter[key];
+    }
+  }
+  if (e && e.postData && e.postData.contents) {
+    var type = String(e.postData.type || '');
+    if (type.indexOf('application/json') >= 0) {
+      try {
+        var body = JSON.parse(e.postData.contents);
+        for (key in body) {
+          if (params[key] === undefined && body[key] !== null && body[key] !== undefined) {
+            params[key] = body[key];
+          }
+        }
+      } catch (ignore) {
+        // 폼 인코딩으로 이미 받았으면 그대로 쓴다.
+      }
+    }
+  }
+  return params;
+}
+
+function errorText(err) {
+  if (!err) return '알 수 없는 오류';
+  if (err.message) return err.message;
+  return String(err);
+}
+
+function respond(payload) {
+  return ContentService
+    .createTextOutput(JSON.stringify(payload))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+```
+
+</details>
+
+## 6. 나침반 / 최적화 — 기준선 · 사진 높이 측정
 
 ![나침반/최적화 탭, 기준선 3개, 각도 입력, 사다리 사진 높이 측정](docs/guide_5_compass.png)
 
@@ -91,7 +514,7 @@
 - **② 기준 1·2·3** — 약을 **짧게** 누르면 지금 방위로 고정·해제, **길게** 누르면 다이얼을 눌러·끌어 각도를 잡거나 숫자(0~359°)로 넣습니다. 고정한 기준선은 보라·초록·하늘색 실선으로 지도 고리와 `플로팅` 나침반에 같이 그려집니다.
 - **③ 사진 높이 측정** — 사다리에 붙은 1m 테이프를 사진에 담고 점을 찍으면 높이가 나옵니다. 정면이면 `기본`(0m·1m·꼭대기), 위로 기울여 찍었으면 `원근 보정`(0m·1m·2m·꼭대기)을 고릅니다.
 
-## 6. 불만콜 — 점검요청 양식 · 워터마크 사진 · OCR
+## 7. 불만콜 — 점검요청 양식 · 워터마크 사진 · OCR
 
 ![불만콜 탭의 5G 공동망 점검요청 양식과 워터마크 확대](docs/guide_6_complaint.png)
 
@@ -152,7 +575,7 @@
 
 - Kotlin + Jetpack Compose, `minSdk 29`(Android 10) · `targetSdk 34`.
 - 화면은 393×851dp 한 장에 스크롤 없이 들어가도록 짜여 있고, 위젯 배치는 `SharedPreferences`에 남습니다.
-- 구글 시트 스크립트(`Code.gs`)는 저장소에 포함하지 않습니다.
+- 구글 시트 스크립트(`Code.gs`)는 위 [구글 시트 연동 방법](#5-구글-시트-연동-방법--읽기-전용--apps-script-웹-앱) 섹션에 접이식 코드로 실어 두었습니다. 앱 소스 코드는 저장소에 포함하지 않습니다.
 
 ---
 
