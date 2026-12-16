@@ -2,10 +2,10 @@
 
 <p align="center">
   <a href="https://github.com/idria1437/Field_tool/releases/latest">
-    <img alt="최신 APK 내려받기" src="https://img.shields.io/badge/APK_v3.28-내려받기-2ea44f?style=for-the-badge&logo=android&logoColor=white">
+    <img alt="최신 APK 내려받기" src="https://img.shields.io/badge/APK_v3.29-내려받기-2ea44f?style=for-the-badge&logo=android&logoColor=white">
   </a>
   <img alt="Android 10 이상" src="https://img.shields.io/badge/Android-10_이상-3ddc84?style=for-the-badge&logo=android&logoColor=white">
-  <img alt="버전" src="https://img.shields.io/badge/version-v3.28-4fe3e8?style=for-the-badge">
+  <img alt="버전" src="https://img.shields.io/badge/version-v3.29-4fe3e8?style=for-the-badge">
 </p>
 
 **LTE·5G 기지국 신호와 Wi-Fi·유선랜 정보를 1초마다 보여 주는 현장용 앱**입니다.
@@ -26,7 +26,7 @@
 
 [**최신 릴리스 내려받기 →**](https://github.com/idria1437/Field_tool/releases/latest)
 
-1. 위 링크에서 `FieldTool_3.28.apk`를 폰으로 내려받습니다.
+1. 위 링크에서 `FieldTool_3.29.apk`를 폰으로 내려받습니다.
 2. 파일을 열어 설치합니다. 처음 한 번은 **"출처를 알 수 없는 앱 허용"** 을 물어볼 수 있습니다.
 3. 앱을 열고 **권한 허용**을 누르면 바로 측정이 시작됩니다.
 
@@ -528,7 +528,7 @@ function respond(payload) {
 
 ## 설치와 첫 실행
 
-1. [최신 릴리스](https://github.com/idria1437/Field_tool/releases/latest)에서 `FieldTool_3.28.apk`를 내려받습니다.
+1. [최신 릴리스](https://github.com/idria1437/Field_tool/releases/latest)에서 `FieldTool_3.29.apk`를 내려받습니다.
 2. 파일을 눌러 설치합니다(처음 한 번 "출처를 알 수 없는 앱" 허용이 필요할 수 있습니다).
 3. 앱을 열고 **권한 허용** → **정확한 위치**와 **전화 상태**를 허용합니다.
 4. 위치 권한 창에서 **정확한 위치** 스위치를 켜 주세요. "대략적 위치"만 켜면 셀 정보가 제한됩니다.
@@ -581,4 +581,4 @@ function respond(payload) {
 
 ---
 
-<p align="center"><sub>Field Tool v3.28 · 현장에서 바로 쓰는 신호·주소·점검 도구</sub></p>
+<p align="center"><sub>Field Tool v3.29 · 현장에서 바로 쓰는 신호·주소·점검 도구</sub></p>
