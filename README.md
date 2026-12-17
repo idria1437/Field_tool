@@ -2,10 +2,10 @@
 
 <p align="center">
   <a href="https://github.com/idria1437/Field_tool/releases/latest">
-    <img alt="최신 APK 내려받기" src="https://img.shields.io/badge/APK_v3.31-내려받기-2ea44f?style=for-the-badge&logo=android&logoColor=white">
+    <img alt="최신 APK 내려받기" src="https://img.shields.io/badge/APK_v3.32-내려받기-2ea44f?style=for-the-badge&logo=android&logoColor=white">
   </a>
   <img alt="Android 10 이상" src="https://img.shields.io/badge/Android-10_이상-3ddc84?style=for-the-badge&logo=android&logoColor=white">
-  <img alt="버전" src="https://img.shields.io/badge/version-v3.31-4fe3e8?style=for-the-badge">
+  <img alt="버전" src="https://img.shields.io/badge/version-v3.32-4fe3e8?style=for-the-badge">
 </p>
 
 **LTE·5G 기지국 신호와 Wi-Fi·유선랜 정보를 1초마다 보여 주는 현장용 앱**입니다.
@@ -26,7 +26,7 @@
 
 [**최신 릴리스 내려받기 →**](https://github.com/idria1437/Field_tool/releases/latest)
 
-1. 위 링크에서 `FieldTool_3.31.apk`를 폰으로 내려받습니다.
+1. 위 링크에서 `FieldTool_3.32.apk`를 폰으로 내려받습니다.
 2. 파일을 열어 설치합니다. 처음 한 번은 **"출처를 알 수 없는 앱 허용"** 을 물어볼 수 있습니다.
 3. 앱을 열고 **권한 허용**을 누르면 바로 측정이 시작됩니다.
 
@@ -62,7 +62,7 @@
 
 ![LTE/5G 탭(어두운·밝은 테마)과 플로팅 신호 창, 첫 실행 권한 화면](docs/guide_2_signal.png)
 
-- **① LTE 셀 정보** — `RSRP`·`SINR`·`RSRQ`·`PCI`를 큰 숫자로, 오른쪽 막대로 세기까지. `CA`는 주파수 묶음(캐리어 집성)이 걸렸다는 배지, `양호`·`보통`·`약함`은 RSRP 품질입니다. 아래 8칸은 `Band`·`EARFCN`·`eNB-Cell`·`CQI`·`PLMN`·`TAC`·`BW`·`네이버 PCI`.
+- **① LTE 셀 정보** — `RSRP`·`SINR`·`RSRQ`·`PCI`를 큰 숫자로, 오른쪽 막대로 세기까지. `CA`는 주파수 묶음(캐리어 집성)이 걸렸다는 배지, `양호`·`보통`·`약함`은 RSRP 품질입니다. 아래 8칸은 `Band`·`EARFCN`·`eNB-Cell`·`CQI`·`PLMN`·`TAC`·`BW`·`네이버 PCI`. **나쁜 신호는 빨간 숫자**입니다 — `RSRP` −110 dBm 이하, `SINR` −2 dB 이하, `RSRQ` −18 dB 이하(경계값 포함)일 때 그 숫자만 빨갛게 바뀌고, 기준보다 좋은 값은 카드 색 그대로입니다. 위젯·플로팅 창의 수치 줄도 같은 기준을 씁니다.
 - **② 5G NR** — `SA`(단독망)와 `NSA`(LTE와 함께)를 배지로 구분하고, 같은 모양의 8칸(`Band`·`NR-ARFCN`·`gNB-Cell`·`CQI`·`PLMN`·`TAC`·`BW`·`네이버 PCI`)을 보여 줍니다. 표시되는 항목은 칩셋(퀄컴/엑시노스 등), LTE모드, 5G모드(SA/NSA), 공동망 여부 등에 따라 달리 표시될 수 있습니다.
 - **③ 플로팅 · 전환 · 현장 버튼** — `플로팅`은 다른 앱(지도·갤러리) 위에 신호 창을 띄웁니다. `LTE/5G 전환 ↗`은 네트워크 설정 화면을 열어 주고(앱이 모드를 바꾸지는 않습니다), 아래 `속도 측정`·`통화테스트`·`디버그` 외에 `ESS ↗`·`NTOSS ↗`·`MNMS ↗` 버튼은 편집 가능합니다.
 
@@ -514,7 +514,7 @@ function respond(payload) {
 
 - **① 진북 · 자북** — 지도 앱이 쓰는 진북과 센서의 자북 차이를 편각(한국 ≈ −8.9°)으로 맞춥니다. `−5°`~`+5°`로 직접 보정하고, 폰을 든 `기울기`도 함께 나옵니다.
 - **② 기준 1·2·3** — 약을 **짧게** 누르면 지금 방위로 고정·해제, **길게** 누르면 다이얼을 눌러·끌어 각도를 잡거나 숫자(0~359°)로 넣습니다. 고정한 기준선은 보라·초록·하늘색 실선으로 지도 고리와 `플로팅` 나침반에 같이 그려집니다.
-- **③ 사진 높이 측정** — 사다리에 붙은 1m 테이프를 사진에 담고 점을 찍으면 높이가 나옵니다. 정면이면 `기본`(0m·1m·꼭대기), 위로 기울여 찍었으면 `원근 보정`(0m·1m·2m·꼭대기)을 고릅니다.
+- **③ 사진 높이 측정** — 사다리에 붙은 1m 테이프를 사진에 담고 점을 찍으면 높이가 나옵니다. 정면이면 `기본`(0m·1m·꼭대기), 위로 기울여 찍었으면 `원근 보정`(0m·1m·2m·꼭대기)을 고릅니다. 사다리 또는 옥탑 구조물 등의 높이 측정으로 만들었지만 정확하지는 않으니 단순 참고용으로 사용하시기 바랍니다.
 
 ## 7. 불만콜 — 점검요청 양식 · 워터마크 사진 · OCR
 
@@ -528,7 +528,7 @@ function respond(payload) {
 
 ## 설치와 첫 실행
 
-1. [최신 릴리스](https://github.com/idria1437/Field_tool/releases/latest)에서 `FieldTool_3.31.apk`를 내려받습니다.
+1. [최신 릴리스](https://github.com/idria1437/Field_tool/releases/latest)에서 `FieldTool_3.32.apk`를 내려받습니다.
 2. 파일을 눌러 설치합니다(처음 한 번 "출처를 알 수 없는 앱" 허용이 필요할 수 있습니다).
 3. 앱을 열고 **권한 허용** → **정확한 위치**와 **전화 상태**를 허용합니다.
 4. 위치 권한 창에서 **정확한 위치** 스위치를 켜 주세요. "대략적 위치"만 켜면 셀 정보가 제한됩니다.
@@ -581,4 +581,4 @@ function respond(payload) {
 
 ---
 
-<p align="center"><sub>Field Tool v3.31 · 현장에서 바로 쓰는 신호·주소·점검 도구</sub></p>
+<p align="center"><sub>Field Tool v3.32 · 현장에서 바로 쓰는 신호·주소·점검 도구</sub></p>
